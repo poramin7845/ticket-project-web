@@ -1,0 +1,1 @@
+const Attendant = require("../db/ticket");
