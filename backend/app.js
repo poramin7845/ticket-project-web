@@ -2,7 +2,6 @@ const express = require('express');
 const mongoose = require('mongoose');
 const app = express();
 const port = 3000;
-// test
 const attendantRouter = require('./routes/attendant');
 app.use(express.json());
 
