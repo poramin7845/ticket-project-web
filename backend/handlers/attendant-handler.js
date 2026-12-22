@@ -11,7 +11,20 @@ async function getAllAttendant() {
     return attendants.map((x) => x.toObject());
 }
 
+async function updateAttendant(id,model) {
+    await Attendant.findByIdAndUpdate(id,model);
+    return;
+}
+
+
+async function deleteAttendant(id) {
+    await Attendant.findByIdAndDelete(id);
+    return;
+}
+
 module.exports = {
     addAttendant,
-    getAllAttendant
+    getAllAttendant,
+    updateAttendant,
+    deleteAttendant
 }
