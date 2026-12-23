@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const { getAllAttendant, addAttendant, updateAttendant,
-    deleteAttendant } = require('../handlers/attendant-handler');
+    deleteAttendant,getAttendant } = require('../handlers/attendant-handler');
 
 router.post("", async (req, res) => {
     // console.log("here");
@@ -12,6 +12,11 @@ router.post("", async (req, res) => {
 
 router.get("", async (req, res) => {
     let result = await getAllAttendant();
+    res.send(result);
+});
+
+router.get("/:id", async (req, res) => {
+    let result = await getAttendant(req.params["id"]);
     res.send(result);
 });
 

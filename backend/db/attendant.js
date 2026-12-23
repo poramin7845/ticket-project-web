@@ -1,21 +1,46 @@
 const mongoose = require('mongoose');
 const attendantSchema = new mongoose.Schema({
-    employeeId: String,
-    name: String,
-    position: String,
-    Affiliation: String,
-    email: String,
+    employeeId: {
+        type: String,
+        required: true
+    },
+    name: {
+        type: String,
+        required: true
+    },
+    position: {
+        type: String,
+        required: true
+    },
+    Affiliation: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true
+    },
     createdAt: {
         type: Date,
         default: Date.now
     },
-    phoneNumber: String,
-    isActive: Boolean,
+    phoneNumber: {
+        type: String,
+        required: true
+    },
+    isActive: {
+        type: Boolean,
+        default:true
+    },
     workOn: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Project'
+        ref: 'Project',
+        required: false
     }],
-    role: String
+    role: {
+        type: String,
+        required: true
+    }
 });
 
 const Attendant = mongoose.model("attendants", attendantSchema);
