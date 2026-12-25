@@ -114,25 +114,26 @@
 
             </select>
 
-            <div class="date-filter">
-              <div class="filter-group">
-                <label>Start Date</label>
-                <input type="date" [(ngModel)]="startDate" (change)="filterTicketDate()" />
-              </div>
-              <div class="filter-group">
-                <label>End Date</label>
-                <input type="date" [(ngModel)]="endDate" (change)="filterTicketDate()" />
-              </div>
-              <!-- <button type="button" (click)="clearDateFilter()">
-                Clear
-              </button> -->
-            </div>
+           
             <!-- <button class="refresh-btn" (click)="searchText = ''; selectedStatus = 'All'">
               <i class="bi bi-arrow-clockwise"></i>
             </button> -->
 
           </div>
 
+             <div class="date-filter">
+              <div class="filter-group">
+                <label>Start Date</label>
+                <input type="date" [(ngModel)]="startDate"  />
+              </div>
+              <div class="filter-group">
+                <label>End Date</label>
+                <input type="date" [(ngModel)]="endDate"  />
+              </div>
+              <!-- <button type="button" (click)="filterTicketDate()">
+                search
+              </button> -->
+            </div>
         </div>
 
         <!-- Table -->
