@@ -1,0 +1,187 @@
+<div class="ticket-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">
+        <a routerLink="/management/tickets">Management</a>
+        <span>›</span>
+        <a routerLink="/management/tickets">Tickets</a>
+        <span>›</span>
+        <strong>Create New</strong>
+      </div>
+
+      <h1>Create New Ticket</h1>
+      <p>Create and manage a new support ticket.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+
+    <!-- Ticket Information -->
+    <div class="form-card">
+
+      <div class="card-header">
+        <div>
+          <h2>Ticket Information</h2>
+          <p>Enter the basic information about the problem.</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- Problem Name -->
+        <div class="form-group">
+          <label>Problem Name <span>*</span></label>
+
+          <input type="text" formControlName="problemName" placeholder="Enter problem name">
+
+          <small class="error" *ngIf="ticketForm.get('problemName')?.touched &&
+            ticketForm.get('problemName')?.hasError('required')">
+            Problem name is required.
+          </small>
+
+          <small class="error" *ngIf="ticketForm.get('problemName')?.touched &&
+            ticketForm.get('problemName')?.hasError('minlength')">
+            Minimum 5 characters required.
+          </small>
+        </div>
+
+        <!-- Detail -->
+        <div class="form-group">
+          <label>Problem Details <span>*</span></label>
+
+          <textarea rows="5" formControlName="detail" placeholder="Describe the problem in detail...">
+          </textarea>
+
+          <small class="error" *ngIf="ticketForm.get('detail')?.touched &&
+            ticketForm.get('detail')?.hasError('required')">
+            Problem details are required.
+          </small>
+
+          <small class="error" *ngIf="ticketForm.get('detail')?.touched &&
+            ticketForm.get('detail')?.hasError('minlength')">
+            Minimum 10 characters required.
+          </small>
+        </div>
+
+        <!-- Solution -->
+        <div class="form-group">
+          <label>Solution</label>
+
+          <textarea rows="4" formControlName="solution" placeholder="Enter solution (optional)...">
+          </textarea>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Assignment Details -->
+    <div class="form-card">
+
+      <div class="card-header">
+        <div>
+          <h2>Assignment & Details</h2>
+          <p>Configure ticket assignment, status and priority.</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="form-grid">
+
+          <!-- Customer -->
+          <div class="form-group">
+            <label>Customer <span>*</span></label>
+
+            <select formControlName="customerId">
+              <option [ngValue]="null">Select Customer</option>
+
+              <!-- <option
+                *ngFor="let customer of customers" struct
+                [value]="customer._id">
+                {{ customer.name }}
+              </option> -->
+            </select>
+            <small class="error" *ngIf="ticketForm.get('customerId')?.touched &&
+            ticketForm.get('customerId')?.hasError('required')">
+              customerId details are required.
+            </small>
+          </div>
+
+          <!-- Assigned To -->
+          <div class="form-group">
+            <label>Assigned To <span>*</span></label>
+
+            <select formControlName="assignedTo">
+              <option [ngValue]="null">Select Employee</option>
+
+              <!-- <option
+                *ngFor="let employee of employees"
+                [value]="employee._id">
+                {{ employee.name }}
+              </option> -->
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="form-group">
+            <label>Status <span>*</span></label>
+
+            <select formControlName="status">
+              <option [ngValue]="null">Select Status</option>
+
+              <!-- <option
+                *ngFor="let item of statuses"
+                [value]="item._id">
+                {{ item.name }}
+              </option> -->
+            </select>
+          </div>
+
+          <!-- Priority -->
+          <div class="form-group">
+            <label>Priority <span>*</span></label>
+
+            <select formControlName="priority">
+              <option [ngValue]="null">Select Priority</option>
+
+              <!-- <option
+                *ngFor="let item of priorities"
+                [value]="item._id">
+                {{ item.name }}
+              </option> -->
+            </select>
+          </div>
+
+          <!-- Due Date -->
+          <div class="form-group">
+            <label>Due Date</label>
+
+            <input type="date" formControlName="dueDate">
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Actions -->
+    <div class="form-actions">
+
+      <button type="button" class="btn-cancel" routerLink="/management/tickets">
+        Cancel
+      </button>
+
+      <button type="submit" class="btn-submit">
+        <i class="bi bi-plus-lg"></i>
+        Create Ticket
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

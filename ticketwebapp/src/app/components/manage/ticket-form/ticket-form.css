@@ -1,0 +1,207 @@
+
+.ticket-page {
+  padding: 30px 35px;
+  background: #f4f8fc;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #243f5d;
+}
+
+/* Header */
+
+.page-header {
+  margin-bottom: 25px;
+
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 22px 0 8px;
+    color: #173d65;
+  }
+
+  p {
+    color: #8998a8;
+    font-size: 15px;
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  color: #8292a3;
+  font-size: 14px;
+
+  a {
+    color: #8292a3;
+    text-decoration: none;
+  }
+
+  strong {
+    color: #254665;
+  }
+}
+
+/* Form Card */
+
+.form-card {
+  background: #fff;
+  border: 1px solid #e9eff5;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(30, 70, 110, 0.04);
+}
+
+.card-header {
+  padding: 22px 28px;
+  border-bottom: 1px solid #edf1f5;
+
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 7px;
+    color: #244766;
+  }
+
+  p {
+    color: #98a4b1;
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.card-body {
+  padding: 28px;
+}
+
+/* Form Fields */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 23px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #425b73;
+
+    span {
+      color: #e45d65;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #40576d;
+    background: #fff;
+    transition: 0.2s;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: #2879cc;
+      box-shadow: 0 0 0 3px rgba(40, 121, 204, 0.1);
+    }
+
+    &::placeholder {
+      color: #b0bac5;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    font-family: inherit;
+  }
+
+  select {
+    cursor: pointer;
+  }
+}
+
+.error {
+  color: #e45d65;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+}
+
+/* Actions */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 5px 0 25px;
+
+  button {
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+}
+
+.btn-cancel {
+  background: #fff;
+  color: #60758a;
+  border: 1px solid #dce4ec;
+
+  &:hover {
+    background: #f3f6f9;
+  }
+}
+
+.btn-submit {
+  background: #2679ce;
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 10px rgba(38, 121, 206, 0.2);
+
+  &:hover {
+    background: #1765b5;
+  }
+
+  span {
+    font-size: 18px;
+    margin-right: 5px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .ticket-page {
+    padding: 20px 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .form-actions {
+    button {
+      flex: 1;
+    }
+  }
+}

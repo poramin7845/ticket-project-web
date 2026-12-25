@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './attendants.html',
 })
 export class Attendants {
-  displayedColumns: string[] = ['id', 'name','employeeId','position','', 'action']; 
+  
 }

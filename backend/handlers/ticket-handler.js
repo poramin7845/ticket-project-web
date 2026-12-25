@@ -7,7 +7,7 @@ async function addTicket(model) {
 }
 
 async function getAllTicket() {
-    let tickets = await Ticket.find();
+    let tickets = (await Ticket.find().populate({ path: 'assignedTo', select: 'name position' }).populate({ path: 'status', select: 'statusName' }));
     return tickets.map((x) => x.toObject());
 }
 
@@ -16,8 +16,8 @@ async function getTicket(id) {
     return ticket.map((x) => x.toObject());
 }
 
-async function updateTicket(id,model) {
-    await Ticket.findByIdAndUpdate(id,model);
+async function updateTicket(id, model) {
+    await Ticket.findByIdAndUpdate(id, model);
     return;
 }
 
