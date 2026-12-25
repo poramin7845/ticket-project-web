@@ -29,9 +29,6 @@ export class TicketForm {
     solution: [null]
   });
 
-  
-   
-
   onSubmit() {
     if (this.ticketForm.invalid) {
       this.ticketForm.markAllAsTouched();
@@ -48,8 +45,6 @@ export class TicketForm {
     //   updatedBy: 'id of create',
     // }
     // addTicket( data )
-
-
 
       console.log(this.ticketForm.value);
   }

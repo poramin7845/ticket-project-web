@@ -63,7 +63,7 @@
         <button class="icon-btn">
           <i class="bi bi-bell"></i>
         </button>
-        <span class="topbar-date">23 December 2026</span>
+        <span class="topbar-date">23 December 2026</span>////ต้องแก้ให้ปรับตามเวลาปัจจุบัน
       </div>
     </header>
 
@@ -99,14 +99,34 @@
           </div>
 
           <div class="toolbar-right">
+            <select class="filter-select" [(ngModel)]="selectedPriority">
 
-            <select class="filter-select" [(ngModel)]="selectedStatus"> 
+              <option value="All">All Priority</option>
+              <option *ngFor="let priority of priorities" [value]="priority.priorityName">{{priority.priorityName}}
+              </option>
+
+            </select>
+
+            <select class="filter-select" [(ngModel)]="selectedStatus">
 
               <option value="All">All Status</option>
               <option *ngFor="let status of statuses" [value]="status.statusName">{{status.statusName}}</option>
 
             </select>
 
+            <div class="date-filter">
+              <div class="filter-group">
+                <label>Start Date</label>
+                <input type="date" [(ngModel)]="startDate" (change)="filterTicketDate()" />
+              </div>
+              <div class="filter-group">
+                <label>End Date</label>
+                <input type="date" [(ngModel)]="endDate" (change)="filterTicketDate()" />
+              </div>
+              <!-- <button type="button" (click)="clearDateFilter()">
+                Clear
+              </button> -->
+            </div>
             <!-- <button class="refresh-btn" (click)="searchText = ''; selectedStatus = 'All'">
               <i class="bi bi-arrow-clockwise"></i>
             </button> -->
@@ -126,7 +146,9 @@
                 <th>PROBLEM NAME</th>
                 <!-- <th>DETAIL</th> -->
                 <th>ASSIGNED TO</th>
+                <th>PRIORITY</th>
                 <th>STATUS</th>
+                <th>CUSTOMER</th>
                 <th>CREATED DATE</th>
                 <th class="text-center">ACTION</th>
               </tr>
@@ -153,10 +175,18 @@
                       {{ ticket.assignedTo.name.charAt(0) }}
                     </div>
                     {{ ticket.assignedTo.name || 'Unassigned' }}
-
                     <!-- {{  ticket.assignedTo.name   != null ?ticket.assignedTo.name  : 'Unassigned'}} -->
-
                   </div>
+                </td>
+                <td>
+                  <span class="priority-badge" [ngClass]="{
+                      'priority-low': ticket.priority.priorityName === 'Low',
+                      'priority-medium': ticket.priority.priorityName === 'Medium',
+                      'priority-high': ticket.priority.priorityName === 'High',
+                      'priority-urgent': ticket.priority.priorityName === 'Urgent'
+                    }">
+                    {{ ticket.priority.priorityName }}
+                  </span>
                 </td>
 
                 <td>
@@ -171,7 +201,11 @@
 
                   </span>
                 </td>
-
+                <td>
+                  <div class="customer-name">
+                    {{ ticket.customerId?.name }}
+                  </div>
+                </td>
                 <td>
                   <span class="date-text">
                     {{ ticket.createdAt }}

@@ -15,8 +15,14 @@ export interface Ticket {
         _id: string;
         statusName: string;
     };
-    customerId?: string;
-    priority: string;
+    customerId?: {
+        _id: string;
+        name: string;
+    };
+    priority: {
+        _id: string;
+        priorityName: string;
+    };
     solution?: string;
     createdBy: string;
     updatedBy: string;
